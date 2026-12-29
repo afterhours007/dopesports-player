@@ -33,6 +33,16 @@ export async function directory() {
 
   if (!response.ok) throw Error('Directory unavailable');
 
+  export async function directory() {
+  const response = await fetch(
+    new URL('./data/channels.json', import.meta.url),
+    { cache: 'no-store' }
+  );
+
+  if (!response.ok) {
+    throw Error('Directory unavailable: ' + response.status);
+  }
+
   const data = await response.json();
 
   if (!Array.isArray(data.channels)) {
