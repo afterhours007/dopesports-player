@@ -149,9 +149,11 @@ async function start() {
 
     render();
     choose(first);
-  } catch {
+    } catch (error) {
+    node('choices').textContent =
+      'Directory error: ' + error.message;
     node('hint').textContent =
-      'Directory unavailable. Press Refresh to retry.';
+      'Press Refresh to retry.';
   }
 }
 
