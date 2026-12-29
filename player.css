@@ -1,41 +1,171 @@
 
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+* {
+  box-sizing: border-box;
+}
 
-<title>DOPESPORTS Player</title>
+html, body, #stage, #media, #container, video, iframe {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  display: block;
+}
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shaka-player@5.2.4/dist/controls.css">
-<link rel="stylesheet" href="./player.css">
+body {
+  overflow: hidden;
+  background: #08080d;
+  color: #ffffff;
+  font: 14px/1.4 system-ui, sans-serif;
+}
 
-<script type="module" src="./player.js"></script>
-</head>
+#media, #stage, #container {
+  position: relative;
+}
 
-<body>
-<main id="stage" aria-label="DOPESPORTS video player">
+video {
+  object-fit: contain;
+  background: black;
+}
 
-  <div id="media"></div>
+#overlay {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 100%, #21183a, #08080d 68%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 12px;
+}
 
-  <div id="brand" hidden aria-hidden="true">
-    DOPE<span>SPORTS</span>
-  </div>
+.badge, #brand {
+  font: italic 1000 clamp(19px, 5vw, 30px)/1 Arial, sans-serif;
+  letter-spacing: -1.1px;
+}
 
-  <div id="top" hidden>
-    <span id="signal"></span>
-    <span id="channel"></span>
-    <select id="sources" aria-label="Select feed"></select>
-  </div>
+.badge span, #brand span {
+  color: #8b5cf6;
+}
 
-  <div id="overlay">
-    <div class="badge">DOPE<span>SPORTS</span></div>
-    <div id="loader"></div>
-    <p role="status" id="message">Loading channel…</p>
-    <button id="retry" hidden>Try again</button>
-  </div>
+#message {
+  margin: 0;
+  font-size: clamp(12px, 2.8vw, 16px);
+  color: #c8d5e3;
+  max-width: 42ch;
+}
 
-</main>
-</body>
-</html>
+#brand {
+  position: absolute;
+  right: 4%;
+  bottom: 23%;
+  opacity: .58;
+  z-index: 5;
+  pointer-events: none;
+  text-shadow: 0 1px 4px #000;
+  font-size: clamp(12px, 2.6vw, 21px);
+}
+
+#loader {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #364251;
+  border-right-color: #8b5cf6;
+  animation: spin .85s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#top {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  inset: 0 0 auto;
+  gap: 10px;
+  background: linear-gradient(#000b, transparent);
+  padding: 14px 4% 28px;
+  transition: opacity .2s;
+  z-index: 6;
+  pointer-events: none;
+}
+
+#top.idle:not(:focus-within) {
+  opacity: 0;
+}
+
+#top.idle:not(:focus-within) select {
+  pointer-events: none;
+}
+
+#signal {
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: .06em;
+  color: #ffffff;
+  background: #8b5cf6;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+#channel {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  font-size: clamp(11px, 2.6vw, 15px);
+}
+
+select, button {
+  cursor: pointer;
+  padding: 8px 12px;
+  color: white;
+  font-weight: 600;
+  pointer-events: auto;
+  border: 1px solid #ffffff55;
+  background: #18202f;
+  border-radius: 7px;
+}
+
+select {
+  margin-left: auto;
+  max-width: 34%;
+  font-size: 12px;
+  padding: 6px;
+}
+
+button {
+  background: #8b5cf6;
+  color: #ffffff;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media(max-height:230px) {
+  #overlay {
+    gap: 7px;
+  }
+
+  #top {
+    padding: 8px 3% 18px;
+  }
+
+  #loader {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #loader {
+    animation: none;
+  }
+}
